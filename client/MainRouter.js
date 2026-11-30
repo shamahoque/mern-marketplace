@@ -7,6 +7,7 @@ import Signin from './auth/Signin'
 import EditProfile from './user/EditProfile'
 import Profile from './user/Profile'
 import PrivateRoute from './auth/PrivateRoute'
+import {AuthProvider} from './auth/AuthContext'
 import Menu from './core/Menu'
 import NewShop from './shop/NewShop'
 import Shops from './shop/Shops'
@@ -26,12 +27,14 @@ import NewAuction from './auction/NewAuction'
 import EditAuction from './auction/EditAuction'
 import Auction from './auction/Auction'
 
+// AuthProvider sits here, not in App.js, because server-side rendering
+// (server/express.js) renders MainRouter directly.
 const MainRouter = () => {
-  return (<div>
+  return (<AuthProvider><div>
       <Menu/>
       <Switch>
         <Route exact path="/" component={Home}/>
-        <Route path="/users" component={Users}/>
+        <PrivateRoute path="/users" component={Users}/>
         <Route path="/signup" component={Signup}/>
         <Route path="/signin" component={Signin}/>
         <PrivateRoute path="/user/edit/:userId" component={EditProfile}/>
@@ -42,7 +45,7 @@ const MainRouter = () => {
         <Route path="/shops/all" component={Shops}/>
         <Route path="/shops/:shopId" component={Shop}/>
 
-        <Route path="/order/:orderId" component={Order}/>
+        <PrivateRoute path="/order/:orderId" component={Order}/>
         <PrivateRoute path="/seller/orders/:shop/:shopId" component={ShopOrders}/>
 
         <PrivateRoute path="/seller/shops" component={MyShops}/>
@@ -58,7 +61,7 @@ const MainRouter = () => {
         <Route path="/auction/:auctionId" component={Auction}/>
         <Route path="/auctions/all" component={OpenAuctions}/>
       </Switch>
-    </div>)
+    </div></AuthProvider>)
 }
 
 export default MainRouter
